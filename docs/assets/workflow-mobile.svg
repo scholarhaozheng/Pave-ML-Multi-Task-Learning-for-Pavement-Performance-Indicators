@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="1005" viewBox="0 0 420 1005" role="img" aria-labelledby="title description">
+<title id="title">Pave-ML training and evaluation workflow</title><desc id="description">Sequence IDs are mapped to physical road sections. A single approximately 70/15/15 percent training, validation and test split is shared by all sources. Feature and target transforms are fitted on their designated training rows. M1 learns IRI, M2 transfers to RD with frozen shared and IRI layers, and M3 jointly fine-tunes all indicators. Validation selects each stage model. Selected models are evaluated on held-out physical sections in original target units.</desc>
+<defs>
+<marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#526879"/></marker>
+<marker id="transfer" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#306584"/></marker>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#18384d} .secondary{fill:#526879} .trainable{fill:#eaf3f8;stroke:#306584;stroke-width:1.6} .frozen{fill:#f3f5f6;stroke:#778794;stroke-width:1.6;stroke-dasharray:5 3} .panel{fill:white;stroke:#cbd8e1;stroke-width:1.4} .flow{fill:none;stroke:#526879;stroke-width:1.6;marker-end:url(#arrow)} .transfer{fill:none;stroke:#306584;stroke-width:1.8;stroke-dasharray:6 4;marker-end:url(#transfer)}</style>
+</defs><rect width="420" height="1005" fill="#ffffff"/>
+<text x="20" y="34" font-size="25" font-weight="700">Training and evaluation</text>
+<text x="20" y="65" font-size="19" class="secondary">One split across all three sources</text>
+<rect x="20" y="94" width="380" height="119" rx="6" class="panel"/>
+<text x="40" y="127" font-size="23" font-weight="700">1 / Map physical sections</text>
+<text x="40" y="161" font-size="20">Source + sequence ID</text>
+<text x="40" y="192" font-size="20" class="secondary">→ physical road section</text>
+<path d="M210 213v16" class="flow"/>
+<rect x="20" y="237" width="380" height="119" rx="6" class="panel"/>
+<text x="40" y="270" font-size="23" font-weight="700">2 / Split sections once</text>
+<text x="40" y="304" font-size="20">Training ≈70%</text>
+<text x="40" y="335" font-size="20" class="secondary">Validation ≈15% · Test ≈15%</text>
+<path d="M210 356v16" class="flow"/>
+<rect x="20" y="380" width="380" height="119" rx="6" class="panel"/>
+<text x="40" y="413" font-size="23" font-weight="700">3 / Fit training scalers</text>
+<text x="40" y="447" font-size="20">Use designated training rows</text>
+<text x="40" y="478" font-size="20" class="secondary">Keep transforms for all partitions</text>
+<path d="M210 499v16" class="flow"/>
+<rect x="20" y="523" width="380" height="278" rx="6" class="trainable"/>
+<text x="40" y="557" font-size="23" font-weight="700">Train and select each stage</text>
+<text x="40" y="596" font-size="22" font-weight="700">M1 · IRI pretraining</text>
+<text x="40" y="623" font-size="19" class="secondary">Train shared layers + IRI</text>
+<text x="40" y="659" font-size="22" font-weight="700">M2 · RD transfer</text>
+<text x="40" y="686" font-size="19" class="secondary">Freeze shared + IRI; train RD</text>
+<text x="40" y="722" font-size="22" font-weight="700">M3 · Joint fine-tuning</text>
+<text x="40" y="749" font-size="19" class="secondary">Train shared + IRI, RD and PCI</text>
+<text x="40" y="785" font-size="18" class="secondary">Selection uses validation data</text>
+<path d="M210 801v21" class="flow"/>
+<rect x="20" y="830" width="380" height="153" rx="6" class="panel"/>
+<text x="40" y="865" font-size="23" font-weight="700">Evaluate selected models</text>
+<text x="40" y="899" font-size="20">Held-out physical sections</text>
+<text x="40" y="930" font-size="20">Predictions in original units</text>
+<text x="40" y="961" font-size="20">RMSE · MAE · R² · MAPE</text>
+</svg>

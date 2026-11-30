@@ -4,13 +4,13 @@ Pave-ML reads three headerless, comma-separated `.txt` files and a CSV mapping s
 
 ## Source files
 
-Let **F** be the number of explanatory features. Use the same F features in the same order in all three files.
+Let **F** be the number of explanatory features, with at least one feature required. Use the same F features in the same order in all three files. The filenames and example rows follow the column layouts below.
 
-| Source key | Filename | Columns, in order | Total columns |
-| :--- | :--- | :--- | ---: |
-| `iri` | `cleaned_result_array_IRI.txt` | `id, feature_1, …, feature_F, IRI` | F + 2 |
-| `rd` | `cleaned_result_array_RD.txt` | `id, feature_1, …, feature_F, RD` | F + 2 |
-| `multi` | `cleaned_result_array_IRI_RDI_with_PCI.txt` | `id, feature_1, …, feature_F, IRI, RD, PCI` | F + 4 |
+| Source | Columns, in order | Count |
+| :--- | :--- | ---: |
+| `iri` | `id, feature_1, …, feature_F, IRI` | F + 2 |
+| `rd` | `id, feature_1, …, feature_F, RD` | F + 2 |
+| `multi` | `id, feature_1, …, feature_F, IRI, RD, PCI` | F + 4 |
 
 The second target column in `cleaned_result_array_IRI_RDI_with_PCI.txt` contains **RD**.
 
@@ -20,6 +20,28 @@ The second target column in `cleaned_result_array_IRI_RDI_with_PCI.txt` contains
 - **Order:** arrange observations chronologically within each ID. The loader preserves the supplied row order.
 
 Each single-target file ends with its one target column. The multi-task file ends with **IRI, RD, PCI**, in that order.
+
+For example, with two explanatory features, a row from each source has the following form. These are format illustrations with fictional values:
+
+`cleaned_result_array_IRI.txt`:
+
+```csv
+IRI_A_CONTIG_1,10.0,1000.0,1.2
+```
+
+`cleaned_result_array_RD.txt`:
+
+```csv
+RD_A_CONTIG_1,10.0,1000.0,2.5
+```
+
+`cleaned_result_array_IRI_RDI_with_PCI.txt`:
+
+```csv
+MULTI_A_CONTIG_1,10.0,1000.0,1.2,2.5,92.0
+```
+
+A missing middle target keeps its column, for example `MULTI_A_CONTIG_1,10.0,1000.0,1.2,,92.0` for an unavailable RD observation.
 
 ## Physical-section mapping
 
@@ -84,5 +106,20 @@ The `iri` source supplies IRI history; `rd` supplies RD history; `multi` supplie
 Losses and metrics use observed labels. Each source requires usable labeled windows in every partition; data preparation validates this requirement.
 
 The split manifest records section assignments, and the preprocessing state stores fitted transforms. Evaluation holds out physical road sections, while sequence windows preserve chronological order within each ID.
+
+## Check prepared inputs
+
+From the repository root, run this Python snippet in the installed environment to validate file schemas, mapping coverage and usable sequence windows before training:
+
+```python
+from pave_ml.data import prepare_datasets
+
+data = prepare_datasets("txt_csv", group_map_path="group_map.csv")
+print("Physical sections:", data["manifest"]["group_counts"])
+for stage, partitions in data["stages"].items():
+    print(stage, {split: len(values["X"]) for split, values in partitions.items()})
+```
+
+Each stage needs labeled windows in all three partitions. If a source is sparse, check its section coverage and within-ID observation counts before choosing the experiment split.
 
 [Back to README](../README.md)

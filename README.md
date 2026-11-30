@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="docs/assets/banner.svg" alt="Pave-ML model structure: IRI pretraining, RD transfer with frozen shared and IRI layers, and joint IRI–RD–PCI fine-tuning" width="1440">
-</p>
-
 <h1 align="center">Pave-ML</h1>
 <p align="center"><strong>Multi-task learning for pavement performance indicators</strong></p>
 <p align="center">
@@ -17,24 +13,30 @@
 
 Pave-ML learns from pavement histories to predict **International Roughness Index (IRI)**, **rut depth (RD)** and **Pavement Condition Index (PCI)**. A shared dense representation feeds task-specific convolutional and temporal branches, with LSTM, GRU or TCN configurations and optional residual connections selected during tuning.
 
-| Stage | Learning objective | Parameter updates |
-| :--- | :--- | :--- |
-| **M1 · Pretrain** | Learn IRI prediction | Shared representation and IRI branch |
-| **M2 · Transfer** | Add RD prediction | RD branch; shared and IRI layers stay frozen |
-| **M3 · Fine-tune** | Jointly predict IRI, RD and PCI | Shared representation and all task branches |
-
 <p align="center">
-  <img src="docs/assets/workflow.svg" alt="One global physical-section split, training-only preprocessing, three training stages, and independent test evaluation" width="1200">
+  <a href="docs/assets/banner.svg">
+    <picture>
+      <source media="(max-width: 640px)" srcset="docs/assets/banner-mobile.svg">
+      <img src="docs/assets/banner.svg" alt="M1 trains shared and IRI layers; M2 transfers selected weights, freezes shared and IRI layers, and trains RD; M3 adds PCI and fine-tunes all layers. Solid blue modules are trainable; dashed gray modules are frozen." width="1200">
+    </picture>
+  </a>
 </p>
+
+1. **M1 · Pretrain:** learn the shared representation and IRI branch.
+2. **M2 · Transfer:** train the RD branch while shared and IRI layers stay frozen.
+3. **M3 · Fine-tune:** jointly update the shared representation and all three task branches.
 
 ## Quick start
 
-Use **Python 3.11 or 3.12** and an isolated environment. Install the CPU environment:
+Use **Python 3.11 or 3.12**. Create an environment from the repository root:
 
 ```bash
 python -m venv .venv
-# Windows PowerShell: .venv\Scripts\Activate.ps1
-# Linux / macOS: source .venv/bin/activate
+```
+
+Activate it with `.venv\Scripts\Activate.ps1` in Windows PowerShell, or `source .venv/bin/activate` on Linux and macOS. Then install the CPU dependencies:
+
+```bash
 python -m pip install -r requirements_tensorflow_cpu.txt
 ```
 
@@ -50,6 +52,10 @@ txt_csv/
 ```
 
 Prepare your datasets and a `group_map.csv` with columns `source,id,group`, covering every sequence ID. The mapping connects dataset-specific IDs to the same **physical road section**, including separate IDs used for discontinuous observation periods. See the [format guide](docs/DATA_FORMAT.md) and [example mapping with fictional IDs](examples/group_map.example.csv).
+
+Use the [data preparation check](docs/DATA_FORMAT.md#check-prepared-inputs) to validate file schemas, group coverage and usable sequence windows before training.
+
+Train the three stages in sequence:
 
 ```bash
 python Multi-task-learning.py --data-dir txt_csv --group-map group_map.csv --output-dir runs
@@ -81,6 +87,15 @@ Run `python Multi-task-learning.py --help` for the full interface. Each invocati
 
 ## Evaluation protocol
 
+<p align="center">
+  <a href="docs/assets/workflow.svg">
+    <picture>
+      <source media="(max-width: 640px)" srcset="docs/assets/workflow-mobile.svg">
+      <img src="docs/assets/workflow.svg" alt="Map physical sections, split groups once, fit preprocessing on training rows, train and select M1–M3 using validation data, then evaluate selected models on held-out sections in the original target units." width="1200">
+    </picture>
+  </a>
+</p>
+
 **Data partition.** Physical road sections are assigned to approximately **70% training, 15% validation and 15% test**, with the same assignment used across all sources and stages. Sequence windows preserve chronological order within each ID. These fractions apply to section counts.
 
 **Preprocessing.** Feature and IRI scalers are fitted on M1 training rows, the RD scaler on M2 training rows, and the PCI scaler on M3 training rows. All stages use these fitted transforms, including for validation and test data. Sequence IDs serve as grouping metadata.
@@ -93,17 +108,12 @@ Missing target labels are masked in training and evaluation. Missing historical 
 
 Runs are stored under `runs/<timestamp>/`, or under the name supplied through `--run-name`:
 
-| Output | Contents |
-| :--- | :--- |
-| `config.json` | Run arguments and settings |
-| `split_manifest.json` | Physical-group partition and data-split records |
-| `preprocessing.joblib` | Fitted preprocessing state |
-| `M1_hyperparameters.json` … `M3_hyperparameters.json` | Selected stage configurations |
-| `M1_history.json` … `M3_history.json` | Training and validation histories |
-| `checkpoints/` | Stage models and selected weights |
-| `test_metrics.json` | Held-out evaluation metrics |
-| `figures/` | Tuning summaries, loss curves, residuals and prediction plots |
-| `run.log` | Console output from the run |
+- **Run record:** `config.json` stores arguments and settings; `run.log` captures console output.
+- **Data preparation:** `split_manifest.json` records the physical-group partition; `preprocessing.joblib` stores the fitted transforms.
+- **Stage configurations:** `M1_hyperparameters.json` through `M3_hyperparameters.json` contain the selected hyperparameters.
+- **Training histories:** `M1_history.json` through `M3_history.json` record training and validation losses.
+- **Models and search:** `checkpoints/` contains stage models and selected weights; `hyper_tuning/` stores tuning trials.
+- **Evaluation:** `test_metrics.json` contains held-out metrics; `figures/` contains tuning summaries, loss curves, residuals and prediction plots.
 
 Keep the fitted preprocessing state together with its models: transferred branches depend on the same feature and target scales.
 
@@ -115,6 +125,8 @@ Run the data and training tests from the repository root:
 python -m unittest discover -s tests -p test_data.py -v
 python -m unittest discover -s tests -p test_training.py -v
 ```
+
+The data tests check physical-section separation, sequence boundaries and preprocessing. The training tests check weight transfer, frozen layers, masking and evaluation, and use the TensorFlow environment above.
 
 To exercise all three training stages using generated synthetic data:
 
