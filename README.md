@@ -1,5 +1,6 @@
 <h1 align="center">Pave-ML</h1>
 <p align="center"><strong>Multi-task learning for pavement performance indicators</strong></p>
+<h3 align="center"><a href="https://scholarhaozheng.github.io/Pave-ML-Multi-Task-Learning-for-Pavement-Performance-Indicators/">Project website</a></h3>
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.11%20%7C%203.12-377d6b?style=flat-square" alt="Python 3.11 or 3.12">
   <img src="https://img.shields.io/badge/TensorFlow-2.16-377d6b?style=flat-square" alt="TensorFlow 2.16">
@@ -42,7 +43,7 @@ python -m pip install -r requirements_tensorflow_cpu.txt
 
 For NVIDIA GPU execution on Linux or WSL2, use `requirements_tensorflow_gpu.txt` instead. See the [TensorFlow installation guide](https://www.tensorflow.org/install/pip) for supported hardware and system requirements.
 
-Place your three **headerless, comma-separated** data files in `txt_csv/`:
+Research datasets are not included in this repository. Place your own three **headerless, comma-separated** data files in `txt_csv/`:
 
 ```text
 txt_csv/
@@ -143,7 +144,8 @@ Multi-task-learning.py           Training, tuning and evaluation entry point
 pave_ml/data.py                 Group-aware splitting and train-only preprocessing
 requirements*.txt               Pinned direct dependencies and CPU/GPU entry points
 docs/DATA_FORMAT.md              Input schema and section mapping
-docs/assets/                    README illustrations
+docs/index.html                 Project website
+docs/assets/                    Model and evaluation diagrams
 examples/group_map.example.csv  Fictional mapping example
 tests/                          Data and training tests
 ```

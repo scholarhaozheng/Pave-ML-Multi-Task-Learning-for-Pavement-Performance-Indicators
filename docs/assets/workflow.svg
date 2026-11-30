@@ -5,7 +5,7 @@
 <marker id="transfer" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#306584"/></marker>
 <style>text{font-family:Arial,Helvetica,sans-serif;fill:#18384d} .secondary{fill:#526879} .trainable{fill:#eaf3f8;stroke:#306584;stroke-width:1.6} .frozen{fill:#f3f5f6;stroke:#778794;stroke-width:1.6;stroke-dasharray:5 3} .panel{fill:white;stroke:#cbd8e1;stroke-width:1.4} .flow{fill:none;stroke:#526879;stroke-width:1.6;marker-end:url(#arrow)} .transfer{fill:none;stroke:#306584;stroke-width:1.8;stroke-dasharray:6 4;marker-end:url(#transfer)}</style>
 </defs><rect width="1200" height="620" fill="#ffffff"/>
-<text x="32" y="44" font-size="30" font-weight="700">From observations to independent evaluation</text>
+<text x="32" y="44" font-size="30" font-weight="700">Training and evaluation</text>
 <text x="32" y="77" font-size="20" class="secondary">One physical-section partition across every source and training stage</text>
 <rect x="32" y="110" width="352" height="132" rx="6" class="panel"/>
 <text x="52" y="141" font-size="23" font-weight="700">1 / Map physical sections</text>
