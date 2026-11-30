@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b3b">
+  <meta name="description" content="Pave-ML is a Python implementation of three-stage multi-task learning for pavement IRI, rut depth and Pavement Condition Index prediction.">
+  <meta property="og:title" content="Pave-ML · Pavement performance prediction">
+  <meta property="og:description" content="Three-stage multi-task learning for IRI, rut depth and Pavement Condition Index.">
+  <meta property="og:type" content="website">
+  <title>Pave-ML · Pavement performance prediction</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23102b3b'/%3E%3Cpath d='M22 49V15h12a11 11 0 0 1 0 22H22' fill='none' stroke='%23b1d8f2' stroke-width='6'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#overview">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#overview" aria-label="Pave-ML home"><span class="brand-mark" aria-hidden="true">P</span>Pave-ML</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden><span class="menu-label">Menu</span><span class="menu-lines" aria-hidden="true"></span></button>
+      <nav id="site-nav" aria-label="Main navigation">
+        <a href="#architecture">Architecture</a>
+        <a href="#data">Data</a>
+        <a href="#get-started">Get started</a>
+        <a href="#research">Research</a>
+        <a class="nav-github" href="https://github.com/scholarhaozheng/Pave-ML-Multi-Task-Learning-for-Pavement-Performance-Indicators"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.58 9.58 0 0 1 12 6.83c.85 0 1.71.11 2.51.34 1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="overview" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-topline"><span class="eyebrow">Pave-ML</span><span class="hero-stack">Python · TensorFlow</span></div>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1 id="hero-title">Pavement performance<br><em>prediction</em></h1>
+            <p class="hero-subtitle">Multi-task learning for IRI, rut depth and PCI.</p>
+            <p class="hero-description">Pave-ML predicts IRI, RD and PCI from historical pavement observations using a shared representation and three stages of training.</p>
+            <div class="hero-actions"><a class="button button-primary" href="#architecture">Model architecture</a><a class="button button-outline" href="https://github.com/scholarhaozheng/Pave-ML-Multi-Task-Learning-for-Pavement-Performance-Indicators">GitHub repository</a></div>
+          </div>
+          <div class="indicator-index" aria-label="Prediction targets">
+            <div class="indicator-heading">Prediction targets</div>
+            <div class="indicator"><span class="indicator-abbr">IRI</span><div><strong>International Roughness Index</strong><span>Road roughness</span></div></div>
+            <div class="indicator"><span class="indicator-abbr">RD</span><div><strong>Rut depth</strong><span>Surface rutting</span></div></div>
+            <div class="indicator"><span class="indicator-abbr">PCI</span><div><strong>Pavement Condition Index</strong><span>Overall pavement condition</span></div></div>
+          </div>
+        </div>
+        <div class="hero-footer"><span>IRI pretraining <span class="sequence-separator" aria-hidden="true">/</span> RD transfer <span class="sequence-separator" aria-hidden="true">/</span> Joint fine-tuning</span><a href="#get-started">Installation & usage</a></div>
+      </div>
+    </section>
+
+    <section class="section architecture" id="architecture" aria-labelledby="architecture-title">
+      <div class="container">
+        <div class="section-heading"><div><p class="eyebrow">Architecture</p><h2 id="architecture-title">Three-stage<br>multi-task learning</h2></div><p>A shared dense representation feeds task-specific convolutional and temporal branches. M2 and M3 inherit selected weights from the preceding stage.</p></div>
+        <figure class="framework-figure">
+          <div class="figure-bar"><span>Three-stage learning framework</span><a href="assets/banner.svg" target="_blank" rel="noopener">Open full-size diagram<span class="sr-only"> (new tab)</span></a></div>
+          <picture>
+            <source media="(max-width: 1000px)" srcset="assets/banner-mobile.svg" width="420" height="1020">
+            <img src="assets/banner.svg" width="1200" height="600" alt="M1 trains the shared representation and IRI branch. M2 freezes the inherited shared and IRI layers and trains RD. M3 adds PCI and fine-tunes the shared representation and all three branches. Solid blue modules are trainable; dashed gray modules are frozen." fetchpriority="high">
+          </picture>
+          <figcaption>Explanatory features and available indicator histories form the input. Each task branch combines Conv1D, a selected LSTM, GRU or TCN model, and a dense output.</figcaption>
+        </figure>
+        <div class="stage-grid">
+          <article class="stage"><div class="stage-top"><span class="stage-id">M1</span></div><h3>IRI pretraining</h3><p>The shared representation and IRI branch are trained on explanatory features and IRI histories.</p><dl><div><dt>Trainable</dt><dd>Shared layers + IRI</dd></div><div><dt>Selection</dt><dd>IRI validation data</dd></div></dl></article>
+          <article class="stage"><div class="stage-top"><span class="stage-id">M2</span></div><h3>RD transfer</h3><p>The shared and IRI layers inherit M1 weights and remain frozen. The new RD branch is trained with the RD objective.</p><dl><div><dt>Trainable</dt><dd>RD branch</dd></div><div><dt>Frozen</dt><dd>Shared layers + IRI</dd></div></dl></article>
+          <article class="stage"><div class="stage-top"><span class="stage-id">M3</span></div><h3>Joint fine-tuning</h3><p>The model inherits M2 weights and adds a PCI branch. The shared representation and all three branches are jointly fine-tuned.</p><dl><div><dt>Trainable</dt><dd>Shared layers + IRI, RD, PCI</dd></div><div><dt>Selection</dt><dd>Multi-task validation data</dd></div></dl></article>
+        </div>
+        <div class="architecture-note"><p><strong>Temporal modeling.</strong> Bayesian tuning selects LSTM, GRU or TCN configurations and optional residual connections. By default, three historical observations predict the next observation.</p><a class="text-link" href="https://github.com/scholarhaozheng/Pave-ML-Multi-Task-Learning-for-Pavement-Performance-Indicators/blob/main/Multi-task-learning.py">Model source code</a></div>
+      </div>
+    </section>
+
+    <section class="section data-section" id="data" aria-labelledby="data-title">
+      <div class="container">
+        <div class="section-heading"><div><p class="eyebrow">Evaluation</p><h2 id="data-title">Data partitioning<br>and evaluation</h2></div><p>A physical-section mapping links sequence IDs across datasets. All three training stages use the same group assignment.</p></div>
+        <div class="partition" aria-label="Approximate split by physical road section: 70 percent training, 15 percent validation, 15 percent test"><div class="partition-train"><strong>70<span>%</span></strong><span>Training</span></div><div class="partition-val"><strong>15<span>%</span></strong><span>Validation</span></div><div class="partition-test"><strong>15<span>%</span></strong><span>Test</span></div></div>
+        <p class="partition-note">Approximate proportions of physical-section groups. Sequence windows preserve chronological order within each sequence ID.</p>
+        <div class="protocol-grid">
+          <article><h3>Training-set preprocessing</h3><p>Feature and IRI scalers use M1 training rows; RD uses M2 training rows; PCI uses M3 training rows. The fitted transforms are reused across stages and partitions.</p></article>
+          <article><h3>Model selection</h3><p>Hyperparameter tuning, early stopping and checkpoint selection use validation data. All stage models are selected before the final test evaluation.</p></article>
+          <article><h3>Test-set evaluation</h3><p>Predictions are returned to the original target scales. Reports include RMSE, MAE, R² and MAPE, with missing labels masked and MAPE computed on nonzero observations.</p></article>
+        </div>
+        <details class="workflow-details"><summary>Training and evaluation diagram<span class="disclosure-icon" aria-hidden="true"></span></summary><figure><picture><source media="(max-width: 1000px)" srcset="assets/workflow-mobile.svg" width="420" height="1005"><img src="assets/workflow.svg" width="1200" height="620" loading="lazy" alt="Map sequence IDs to physical road sections; split groups once; fit training scalers; train and select M1, M2 and M3 with validation data; evaluate selected models on held-out sections."></picture><figcaption><a href="assets/workflow.svg" target="_blank" rel="noopener">Open full-size diagram<span class="sr-only"> (new tab)</span></a></figcaption></figure></details>
+      </div>
+    </section>
+
+    <section class="section setup-section" id="get-started" aria-labelledby="setup-title">
+      <div class="container">
+        <div class="section-heading"><div><p class="eyebrow">Requirements</p><h2 id="setup-title">Data and software<br>requirements</h2></div><p>Use your own observation data and physical-section mapping. Run the commands below from the repository root.</p></div>
+        <div class="setup-grid">
+          <div class="input-column">
+            <h3>Input data</h3><p><strong>Research datasets are not included in this repository.</strong> The code accepts three types of observation data:</p>
+            <div class="source-list"><div><span class="source-label">IRI data</span><p>Explanatory features and IRI measurements.</p></div><div><span class="source-label">RD data</span><p>Explanatory features and rut-depth measurements.</p></div><div><span class="source-label">Multi-task data</span><p>Explanatory features with IRI, RD and PCI measurements.</p></div></div>
+            <p>Prepare headerless, comma-separated files with a consistent feature order and chronological observations. A <code>group_map.csv</code> with <code>source,id,group</code> columns assigns each sequence ID to a physical road section.</p>
+            <div class="input-links"><a class="text-link" href="https://github.com/scholarhaozheng/Pave-ML-Multi-Task-Learning-for-Pavement-Performance-Indicators/blob/main/docs/DATA_FORMAT.md">Read the data format guide</a><a class="text-link" href="https://github.com/scholarhaozheng/Pave-ML-Multi-Task-Learning-for-Pavement-Performance-Indicators/blob/main/examples/group_map.example.csv">View a fictional mapping example</a></div>
+            <details class="input-details"><summary>Input and sequence checks<span class="disclosure-icon" aria-hidden="true"></span></summary><div><ul><li>Keep explanatory features finite and numeric.</li><li>Use a blank cell or <code>NaN</code> for an unavailable target label.</li><li>Use separate sequence IDs for discontinuous observation periods, with a shared group for the same physical section.</li><li>At the default sequence length, an ID needs at least four observations to produce one window.</li></ul><a class="text-link" href="https://github.com/scholarhaozheng/Pave-ML-Multi-Task-Learning-for-Pavement-Performance-Indicators/blob/main/docs/DATA_FORMAT.md#check-prepared-inputs">Check prepared inputs</a></div></details>
+          </div>
+          <div class="run-column">
+            <div class="runtime-heading"><h3>Installation and training</h3><span>Python 3.11 / 3.12</span></div>
+            <div class="command-block"><div class="command-head"><span>Create an environment</span><button type="button" data-copy="command-env" aria-label="Copy environment command" hidden>Copy</button></div><pre tabindex="0" aria-label="Create a Python environment"><code id="command-env">python -m venv .venv</code></pre></div>
+            <div class="activation"><p>Activate the environment:</p><dl><div><dt>Windows PowerShell</dt><dd><code>.venv\Scripts\Activate.ps1</code></dd></div><div><dt>Linux / macOS</dt><dd><code>source .venv/bin/activate</code></dd></div></dl></div>
+            <div class="command-block"><div class="command-head"><span>Install CPU dependencies</span><button type="button" data-copy="command-install" aria-label="Copy installation command" hidden>Copy</button></div><pre tabindex="0" aria-label="Install CPU dependencies"><code id="command-install">python -m pip install -r requirements_tensorflow_cpu.txt</code></pre></div>
+            <p class="runtime-note">TensorFlow 2.16.2. For NVIDIA GPUs on Linux or WSL2, use <code>requirements_tensorflow_gpu.txt</code>. See the <a href="https://www.tensorflow.org/install/pip">TensorFlow installation guide</a>.</p>
+            <div class="command-block"><div class="command-head"><span>Train with your own data</span><button type="button" data-copy="command-train" aria-label="Copy training command" hidden>Copy</button></div><pre tabindex="0" aria-label="Run the three training stages"><code id="command-train">python Multi-task-learning.py --data-dir txt_csv --group-map group_map.csv --output-dir runs</code></pre></div>
+            <p class="runtime-note">Run <code>python Multi-task-learning.py --help</code> for sequence length, search budgets, epochs and other options.</p>
+            <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="outputs"><div><p class="eyebrow">Outputs</p><h3>Models and<br>evaluation files</h3></div><ul><li><strong>Stage models</strong><span>Selected weights and <code>.keras</code> models</span></li><li><strong>Preprocessing state</strong><span>Fitted scalers and the section split manifest</span></li><li><strong>Evaluation</strong><span>Test metrics, histories and prediction plots</span></li></ul></div>
+      </div>
+    </section>
+
+    <section class="section research-section" id="research" aria-labelledby="research-title">
+      <div class="container research-grid"><div><p class="eyebrow">Manuscript</p><h2 id="research-title">Related research</h2></div><article class="manuscript"><h3>Public-Data-Assisted Staged Transfer Learning for Local Pavement Condition Prediction across Shared and Local Indicators</h3><p class="manuscript-status">Submitted to <cite>International Journal of Pavement Engineering</cite></p><p>The study examines transfer learning from public pavement data to local prediction tasks with shared and local indicators.</p><a class="text-link" href="https://scholarhaozheng.github.io/CV_of_Hao_Zheng.pdf#page=2">Hao Zheng’s CV</a></article></div>
+    </section>
+
+    <section class="repository-section" aria-labelledby="repository-title"><div class="container repository-inner"><div><p class="eyebrow">Repository</p><h2 id="repository-title">Pave-ML source code</h2><p>Python implementation, data formats and usage instructions.</p></div><a class="button button-primary" href="https://github.com/scholarhaozheng/Pave-ML-Multi-Task-Learning-for-Pavement-Performance-Indicators">GitHub repository</a></div></section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><a class="brand" href="#overview">Pave-ML</a><span>Multi-task learning for pavement performance indicators</span><a href="https://github.com/scholarhaozheng">Hao Zheng</a></div></footer>
+</body>
+</html>
