@@ -4,7 +4,7 @@ Pave-ML reads three headerless, comma-separated `.txt` files and a CSV mapping s
 
 ## Source files
 
-Let **F** be the number of explanatory features, with at least one feature required. Use the same F features in the same order in all three files. The filenames and example rows follow the column layouts below.
+Let **F** be the number of explanatory features, with at least one feature required. Use the same F features in the same order in all three files. The required column order is shown below.
 
 | Source | Columns, in order | Count |
 | :--- | :--- | ---: |

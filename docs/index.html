@@ -33,8 +33,7 @@
           <div class="hero-copy">
             <p class="project-name">Pave-ML</p>
             <h1 id="hero-title">Public data for<br><em>local pavement <br>prediction.</em></h1>
-            <p class="hero-deck">Learning from IRI and rut depth.<br>Adapting to a local PCI target.</p>
-            <p class="hero-description">Pave-ML connects public pavement observations with local inspection records through a shared representation and three learning stages.</p>
+            <p class="hero-deck">Pave-ML pretrains on public IRI and rut-depth records, then adapts to local PCI observations.</p>
             <div class="hero-actions"><a class="button button-mint" href="#architecture">View framework</a><a class="button button-ghost" href="https://github.com/scholarhaozheng/Pave-ML-Multi-Task-Learning-for-Pavement-Performance-Indicators">View source code</a></div>
           </div>
           <figure class="hero-visual">
@@ -51,8 +50,8 @@
         <p class="eyebrow">The research question</p>
         <div class="idea-grid"><h2 id="idea-title">Shared measurements.<br><em>A local target.</em></h2><div class="idea-copy"><p class="lead">Public pavement data are extensive. Local condition records can be limited—and the two sources need not describe the same indicators.</p><p>Pave-ML studies whether pretraining on public IRI and rut-depth records can improve local PCI prediction. The case study uses agency PCI under JTG 5210–2018, with local roughness and rutting indicators aligned to IRI-equivalent and RD variables for adaptation.</p><a class="text-link" href="https://www.fhwa.dot.gov/publications/research/infrastructure/pavements/ltpp/15049/007.cfm">About the LTPP data</a></div></div>
         <div class="indicator-strip" aria-label="Indicator roles in the case study">
-          <div class="indicator iri"><span class="indicator-symbol">IRI</span><div><h3>International Roughness Index</h3><p>Upstream roughness learning</p></div></div>
-          <div class="indicator rd"><span class="indicator-symbol">RD</span><div><h3>Rut depth</h3><p>Upstream rutting learning</p></div></div>
+          <div class="indicator iri"><span class="indicator-symbol">IRI</span><div><h3>International Roughness Index</h3><p>Initial pretraining task</p></div></div>
+          <div class="indicator rd"><span class="indicator-symbol">RD</span><div><h3>Rut depth</h3><p>Second-stage transfer task</p></div></div>
           <div class="indicator pci"><span class="indicator-symbol">PCI</span><div><h3>Pavement Condition Index</h3><p>Local prediction target</p></div></div>
         </div>
       </div>
@@ -60,7 +59,7 @@
 
     <section class="section method-section" id="architecture" aria-labelledby="method-title">
       <div class="shell">
-        <div class="section-heading"><div><p class="eyebrow">The framework</p><h2 id="method-title">Learn, transfer,<br><em>adapt locally.</em></h2></div><p>IRI pretraining establishes the shared representation. RD learning extends the model. Local adaptation introduces PCI and fine-tunes the inherited layers.</p></div>
+        <div class="section-heading"><div><p class="eyebrow">The framework</p><h2 id="method-title">Three-stage<br><em>transfer learning</em></h2></div><p>IRI pretraining establishes the shared representation. RD learning extends the model. Local adaptation introduces PCI and fine-tunes the inherited layers.</p></div>
         <figure class="framework-figure">
           <div class="figure-heading"><span>Three-stage model architecture</span><a class="text-link" href="assets/transfer-framework.svg" target="_blank" rel="noopener">Open full-size diagram<span class="sr-only"> (new tab)</span></a></div>
           <picture><source media="(max-width: 1100px)" srcset="assets/transfer-framework-mobile.svg"><img src="assets/transfer-framework.svg" alt="M1 trains shared layers and IRI. M2 inherits and freezes those layers while training RD. M3 inherits M2, adds PCI and fine-tunes all layers using local observations." loading="lazy"></picture>
@@ -74,8 +73,8 @@
           </div></div>
           <div class="stage-panels">
             <article id="panel-m1" role="tabpanel" aria-labelledby="tab-m1" tabindex="0"><div class="panel-kicker"><span class="task-tag iri">IRI</span><span>Public pretraining</span></div><h3>A representation learned<br>from roughness observations.</h3><p>M1 trains the shared layers and the IRI branch together. Its selected weights initialize the next stage.</p><dl class="state-list"><div><dt>Updated</dt><dd><span class="state-mark trainable"></span>Shared layers and IRI branch</dd></div><div><dt>Learning task</dt><dd>International Roughness Index</dd></div><div><dt>Transferred to M2</dt><dd>Shared representation and IRI weights</dd></div></dl></article>
-            <article id="panel-m2" role="tabpanel" aria-labelledby="tab-m2" tabindex="0"><div class="panel-kicker"><span class="task-tag rd">RD</span><span>Transfer to rut depth</span></div><h3>A new task,<br>with the earlier layers retained.</h3><p>M2 adds a rut-depth branch. The shared layers and IRI branch remain frozen while the new branch learns from RD observations.</p><dl class="state-list"><div><dt>Updated</dt><dd><span class="state-mark trainable"></span>RD branch</dd></div><div><dt>Frozen</dt><dd><span class="state-mark frozen"></span>Shared layers and IRI branch</dd></div><div><dt>Transferred to M3</dt><dd>Shared, IRI and RD weights</dd></div></dl></article>
-            <article id="panel-m3" role="tabpanel" aria-labelledby="tab-m3" tabindex="0"><div class="panel-kicker"><span class="task-tag pci">PCI</span><span>Local adaptation</span></div><h3>The local target enters<br>through joint fine-tuning.</h3><p>M3 inherits M2 and adds a PCI branch. Local observations train all three branches and adapt the shared representation.</p><dl class="state-list"><div><dt>Updated</dt><dd><span class="state-mark trainable"></span>Shared layers and all task branches</dd></div><div><dt>New target</dt><dd>Local Pavement Condition Index</dd></div><div><dt>Joint objectives</dt><dd>IRI, RD and PCI</dd></div></dl></article>
+            <article id="panel-m2" role="tabpanel" aria-labelledby="tab-m2" tabindex="0"><div class="panel-kicker"><span class="task-tag rd">RD</span><span>Transfer to rut depth</span></div><h3>RD training with shared<br>and IRI layers frozen</h3><p>M2 adds a rut-depth branch. The shared layers and IRI branch remain frozen while the new branch learns from RD observations.</p><dl class="state-list"><div><dt>Updated</dt><dd><span class="state-mark trainable"></span>RD branch</dd></div><div><dt>Frozen</dt><dd><span class="state-mark frozen"></span>Shared layers and IRI branch</dd></div><div><dt>Transferred to M3</dt><dd>Shared, IRI and RD weights</dd></div></dl></article>
+            <article id="panel-m3" role="tabpanel" aria-labelledby="tab-m3" tabindex="0"><div class="panel-kicker"><span class="task-tag pci">PCI</span><span>Local adaptation</span></div><h3>Joint fine-tuning<br>of IRI, RD and PCI</h3><p>M3 inherits M2 and adds a PCI branch. Local observations train all three branches and adapt the shared representation.</p><dl class="state-list"><div><dt>Updated</dt><dd><span class="state-mark trainable"></span>Shared layers and all task branches</dd></div><div><dt>New target</dt><dd>Local Pavement Condition Index</dd></div><div><dt>Joint objectives</dt><dd>IRI, RD and PCI</dd></div></dl></article>
           </div>
         </div>
       </div>
