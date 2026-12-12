@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title description">
+<title id="title">Pave-ML: public pretraining and local adaptation</title>
+<desc id="description">Public LTPP IRI observations train the shared representation and IRI branch in M1. M2 receives selected M1 weights, freezes the shared and IRI layers, and trains a new RD branch on public RD observations. M3 receives selected M2 weights, adds a PCI branch, and jointly fine-tunes all layers on local IRI, RD and PCI observations. Solid outlines denote trainable modules and dashed outlines denote frozen modules. Dashed connectors between stages denote weight transfer. Each task branch combines Conv1D, one alternative sequence model (LSTM, GRU or TCN), and a dense output.</desc>
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="40" y="31" font-size="18" fill="#1f7775" font-weight="600" text-anchor="start">PUBLIC PRETRAINING · LTPP</text>
+<path d="M40 47 L820 47" fill="none" stroke="#d7e2e1" stroke-width="1" stroke-linejoin="round"/>
+<text x="880" y="31" font-size="18" fill="#b66b40" font-weight="600" text-anchor="start">LOCAL ADAPTATION</text>
+<path d="M880 47 L1240 47" fill="none" stroke="#ead9cb" stroke-width="1" stroke-linejoin="round"/>
+<g id="stage-m1">
+<rect x="40" y="74" width="44" height="32" rx="5" fill="#edf4f8"/>
+<text x="62" y="97" font-size="18" fill="#3c78a1" font-weight="600" text-anchor="middle">M1</text>
+<text x="100" y="99" font-size="26" fill="#153e43" font-weight="600" text-anchor="start">IRI pretraining</text>
+<rect x="54" y="122" width="332" height="42" rx="5" fill="#f4f7f7"/>
+<text x="220.0" y="150" font-size="20" fill="#647b7e" font-weight="400" text-anchor="middle">Public IRI</text>
+<rect x="40" y="186" width="360" height="356" rx="12" fill="#f6f9f8"/>
+<path d="M220.0 164 L220.0 202" fill="none" stroke="#97a5a7" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M216.5 194 L220 202 L223.5 194" fill="none" stroke="#97a5a7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="64" y="212" width="312" height="72" rx="6" fill="#ffffff" stroke="#1f7775" stroke-width="1.6"/>
+<text x="220.0" y="241" font-size="22" fill="#153e43" font-weight="600" text-anchor="middle">Shared representation</text>
+<text x="220.0" y="266" font-size="18" fill="#647b7e" font-weight="400" text-anchor="middle">Trainable</text>
+<path d="M220.0 284 L220.0 318" fill="none" stroke="#97a5a7" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M220.0 318 L220.0 334" fill="none" stroke="#97a5a7" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M216.5 326 L220 334 L223.5 326" fill="none" stroke="#97a5a7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="130.0" y="342" width="180" height="76" rx="6" fill="#edf4f8" stroke="#3c78a1" stroke-width="1.6"/>
+<text x="220.0" y="373" font-size="25" fill="#3c78a1" font-weight="600" text-anchor="middle">IRI</text>
+<text x="220.0" y="401" font-size="18" fill="#647b7e" font-weight="400" text-anchor="middle">Trainable</text>
+<path d="M220.0 418 L220.0 445" fill="none" stroke="#97a5a7" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M216.5 437 L220 445 L223.5 437" fill="none" stroke="#97a5a7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="220.0" y="468" font-size="21" fill="#3c78a1" font-weight="600" text-anchor="middle">IRI</text>
+<text x="220.0" y="490" font-size="18" fill="#647b7e" font-weight="400" text-anchor="middle">prediction</text>
+</g>
+<g id="stage-m2">
+<rect x="460" y="74" width="44" height="32" rx="5" fill="#edf7f5"/>
+<text x="482" y="97" font-size="18" fill="#248b83" font-weight="600" text-anchor="middle">M2</text>
+<text x="520" y="99" font-size="26" fill="#153e43" font-weight="600" text-anchor="start">RD transfer</text>
+<rect x="474" y="122" width="332" height="42" rx="5" fill="#f4f7f7"/>
+<text x="640.0" y="150" font-size="20" fill="#647b7e" font-weight="400" text-anchor="middle">Public RD</text>
+<rect x="460" y="186" width="360" height="356" rx="12" fill="#f6f9f8"/>
+<path d="M640.0 164 L640.0 202" fill="none" stroke="#97a5a7" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M636.5 194 L640 202 L643.5 194" fill="none" stroke="#97a5a7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="484" y="212" width="312" height="72" rx="6" fill="#f3f5f5" stroke="#97a5a7" stroke-width="1.6" stroke-dasharray="6 5"/>
+<text x="640.0" y="241" font-size="22" fill="#647b7e" font-weight="600" text-anchor="middle">Shared representation</text>
+<text x="640.0" y="266" font-size="18" fill="#647b7e" font-weight="400" text-anchor="middle">Frozen</text>
+<path d="M640.0 284 L640.0 318" fill="none" stroke="#97a5a7" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M562.0 318 L718.0 318" fill="none" stroke="#97a5a7" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M562.0 318 L562.0 334" fill="none" stroke="#97a5a7" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M558.5 326 L562 334 L565.5 326" fill="none" stroke="#97a5a7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="491.0" y="342" width="142" height="76" rx="6" fill="#f3f5f5" stroke="#97a5a7" stroke-width="1.6" stroke-dasharray="6 5"/>
+<text x="562.0" y="373" font-size="25" fill="#647b7e" font-weight="600" text-anchor="middle">IRI</text>
+<text x="562.0" y="401" font-size="18" fill="#647b7e" font-weight="400" text-anchor="middle">Frozen</text>
+<path d="M562.0 418 L562.0 445" fill="none" stroke="#97a5a7" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M558.5 437 L562 445 L565.5 437" fill="none" stroke="#97a5a7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="562.0" y="468" font-size="21" fill="#97a5a7" font-weight="600" text-anchor="middle">IRI</text>
+<text x="562.0" y="490" font-size="18" fill="#647b7e" font-weight="400" text-anchor="middle">prediction</text>
+<path d="M718.0 318 L718.0 334" fill="none" stroke="#97a5a7" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M714.5 326 L718 334 L721.5 326" fill="none" stroke="#97a5a7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="647.0" y="342" width="142" height="76" rx="6" fill="#edf7f5" stroke="#248b83" stroke-width="1.6"/>
+<text x="718.0" y="373" font-size="25" fill="#248b83" font-weight="600" text-anchor="middle">RD</text>
+<text x="718.0" y="401" font-size="18" fill="#647b7e" font-weight="400" text-anchor="middle">Trainable</text>
+<path d="M718.0 418 L718.0 445" fill="none" stroke="#97a5a7" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M714.5 437 L718 445 L721.5 437" fill="none" stroke="#97a5a7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="718.0" y="468" font-size="21" fill="#248b83" font-weight="600" text-anchor="middle">RD</text>
+<text x="718.0" y="490" font-size="18" fill="#647b7e" font-weight="400" text-anchor="middle">prediction</text>
+</g>
+<g id="stage-m3">
+<rect x="880" y="74" width="44" height="32" rx="5" fill="#fbf2eb"/>
+<text x="902" y="97" font-size="18" fill="#b66b40" font-weight="600" text-anchor="middle">M3</text>
+<text x="940" y="99" font-size="26" fill="#153e43" font-weight="600" text-anchor="start">Local adaptation</text>
+<rect x="894" y="122" width="332" height="42" rx="5" fill="#fbf5f0"/>
+<text x="1060.0" y="150" font-size="20" fill="#647b7e" font-weight="400" text-anchor="middle">Local IRI · RD · PCI</text>
+<rect x="880" y="186" width="360" height="356" rx="12" fill="#fcf8f4"/>
+<path d="M1060.0 164 L1060.0 202" fill="none" stroke="#97a5a7" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M1056.5 194 L1060 202 L1063.5 194" fill="none" stroke="#97a5a7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="904" y="212" width="312" height="72" rx="6" fill="#ffffff" stroke="#1f7775" stroke-width="1.6"/>
+<text x="1060.0" y="241" font-size="22" fill="#153e43" font-weight="600" text-anchor="middle">Shared representation</text>
+<text x="1060.0" y="266" font-size="18" fill="#647b7e" font-weight="400" text-anchor="middle">Jointly fine-tuned</text>
+<path d="M1060.0 284 L1060.0 318" fill="none" stroke="#97a5a7" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M954.0 318 L1166.0 318" fill="none" stroke="#97a5a7" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M954.0 318 L954.0 334" fill="none" stroke="#97a5a7" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M950.5 326 L954 334 L957.5 326" fill="none" stroke="#97a5a7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="908.0" y="342" width="92" height="76" rx="6" fill="#edf4f8" stroke="#3c78a1" stroke-width="1.6"/>
+<text x="954.0" y="373" font-size="25" fill="#3c78a1" font-weight="600" text-anchor="middle">IRI</text>
+<text x="954.0" y="401" font-size="18" fill="#647b7e" font-weight="400" text-anchor="middle">Updated</text>
+<path d="M954.0 418 L954.0 445" fill="none" stroke="#97a5a7" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M950.5 437 L954 445 L957.5 437" fill="none" stroke="#97a5a7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="954.0" y="468" font-size="21" fill="#3c78a1" font-weight="600" text-anchor="middle">IRI</text>
+<text x="954.0" y="490" font-size="18" fill="#647b7e" font-weight="400" text-anchor="middle">prediction</text>
+<path d="M1060.0 318 L1060.0 334" fill="none" stroke="#97a5a7" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M1056.5 326 L1060 334 L1063.5 326" fill="none" stroke="#97a5a7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1014.0" y="342" width="92" height="76" rx="6" fill="#edf7f5" stroke="#248b83" stroke-width="1.6"/>
+<text x="1060.0" y="373" font-size="25" fill="#248b83" font-weight="600" text-anchor="middle">RD</text>
+<text x="1060.0" y="401" font-size="18" fill="#647b7e" font-weight="400" text-anchor="middle">Updated</text>
+<path d="M1060.0 418 L1060.0 445" fill="none" stroke="#97a5a7" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M1056.5 437 L1060 445 L1063.5 437" fill="none" stroke="#97a5a7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1060.0" y="468" font-size="21" fill="#248b83" font-weight="600" text-anchor="middle">RD</text>
+<text x="1060.0" y="490" font-size="18" fill="#647b7e" font-weight="400" text-anchor="middle">prediction</text>
+<path d="M1166.0 318 L1166.0 334" fill="none" stroke="#97a5a7" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M1162.5 326 L1166 334 L1169.5 326" fill="none" stroke="#97a5a7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1120.0" y="342" width="92" height="76" rx="6" fill="#fbf2eb" stroke="#b66b40" stroke-width="1.6"/>
+<text x="1166.0" y="373" font-size="25" fill="#b66b40" font-weight="600" text-anchor="middle">PCI</text>
+<text x="1166.0" y="401" font-size="18" fill="#647b7e" font-weight="400" text-anchor="middle">Updated</text>
+<path d="M1166.0 418 L1166.0 445" fill="none" stroke="#97a5a7" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M1162.5 437 L1166 445 L1169.5 437" fill="none" stroke="#97a5a7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1166.0" y="468" font-size="21" fill="#b66b40" font-weight="600" text-anchor="middle">PCI</text>
+<text x="1166.0" y="490" font-size="18" fill="#647b7e" font-weight="400" text-anchor="middle">prediction</text>
+</g>
+<path d="M406 334 L454 334" fill="none" stroke="#1f7775" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M446 337.5 L454 334 L446 330.5" fill="none" stroke="#1f7775" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M826 334 L874 334" fill="none" stroke="#1f7775" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M866 337.5 L874 334 L866 330.5" fill="none" stroke="#1f7775" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40 584 L1240 584" fill="none" stroke="#d7e2e1" stroke-width="1" stroke-linejoin="round"/>
+<rect x="40" y="607" width="23" height="17" rx="3" fill="#edf7f5" stroke="#1f7775" stroke-width="1.6"/>
+<text x="75" y="622" font-size="18" fill="#647b7e" font-weight="400" text-anchor="start">Trainable</text>
+<rect x="200" y="607" width="23" height="17" rx="3" fill="#f3f5f5" stroke="#97a5a7" stroke-width="1.6" stroke-dasharray="6 5"/>
+<text x="235" y="622" font-size="18" fill="#647b7e" font-weight="400" text-anchor="start">Frozen</text>
+<path d="M355 616 L400 616" fill="none" stroke="#1f7775" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M392 619.5 L400 616 L392 612.5" fill="none" stroke="#1f7775" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="413" y="622" font-size="18" fill="#647b7e" font-weight="400" text-anchor="start">Selected weights transferred</text>
+<text x="40" y="675" font-size="19" fill="#153e43" font-weight="600" text-anchor="start">Task branch</text>
+<text x="208" y="675" font-size="20" fill="#153e43" font-weight="400" text-anchor="start">Conv1D</text>
+<path d="M298 668 L338 668" fill="none" stroke="#97a5a7" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M330 671.5 L338 668 L330 664.5" fill="none" stroke="#97a5a7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="358" y="675" font-size="20" fill="#153e43" font-weight="400" text-anchor="start">LSTM / GRU / TCN</text>
+<path d="M563 668 L603 668" fill="none" stroke="#97a5a7" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M595 671.5 L603 668 L595 664.5" fill="none" stroke="#97a5a7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="623" y="675" font-size="20" fill="#153e43" font-weight="400" text-anchor="start">Dense output</text>
+</g>
+</svg>
